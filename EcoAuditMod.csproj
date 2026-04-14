@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <RootNamespace>EcoAuditMod</RootNamespace>
+    <AssemblyName>EcoAuditMod</AssemblyName>
+  </PropertyGroup>
+
+  <!--
+    EcoLibPath : chemin vers les DLLs du serveur Eco (Eco.Core.dll, Eco.Shared.dll, ...).
+    Specifique a chaque developpeur. Definir dans un fichier local non-commite :
+      - Soit "EcoLibPath.props" a cote de ce csproj (importe automatiquement si present)
+      - Soit via la variable d'environnement ECO_SERVER_PATH
+    Voir EcoLibPath.props.example pour un modele.
+  -->
+  <Import Project="EcoLibPath.props" Condition="Exists('EcoLibPath.props')" />
+  <PropertyGroup Condition="'$(EcoLibPath)' == ''">
+    <EcoLibPath>$(ECO_SERVER_PATH)</EcoLibPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="EcoAuditMod\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Eco core -->
+    <Reference Include="Eco.Core"><HintPath>$(EcoLibPath)\Eco.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Eco.Shared"><HintPath>$(EcoLibPath)\Eco.Shared.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Eco.Gameplay"><HintPath>$(EcoLibPath)\Eco.Gameplay.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Eco.ModKit"><HintPath>$(EcoLibPath)\Eco.ModKit.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Eco.Simulation"><HintPath>$(EcoLibPath)\Eco.Simulation.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Eco.Plugins"><HintPath>$(EcoLibPath)\Eco.Plugins.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Eco.WebServer"><HintPath>$(EcoLibPath)\Eco.WebServer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Eco.World"><HintPath>$(EcoLibPath)\Eco.World.dll</HintPath><Private>false</Private></Reference>
+    <!-- ASP.NET Core -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- Storage: LiteDB (shipped with Eco) -->
+    <Reference Include="LiteDB"><HintPath>$(EcoLibPath)\LiteDB.dll</HintPath><Private>false</Private></Reference>
+    <!-- JSON -->
+    <Reference Include="Newtonsoft.Json"><HintPath>$(EcoLibPath)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ConcurrentCollections"><HintPath>$(EcoLibPath)\ConcurrentCollections.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>

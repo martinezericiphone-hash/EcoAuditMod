@@ -1,0 +1,12 @@
+<Project>
+  <!--
+    Copiez ce fichier en "EcoLibPath.props" (sans ".example") et renseignez
+    le chemin vers le dossier qui contient les DLLs de votre serveur Eco
+    (Eco.Core.dll, Eco.Shared.dll, Eco.Gameplay.dll, LiteDB.dll, etc.)
+
+    Ce fichier reel est dans .gitignore — il ne sera pas commite.
+  -->
+  <PropertyGroup>
+    <EcoLibPath>ici chemin vers votre installation de serveur Eco (ex: C:\EcoServer\.net\EcoServer\XxxxxxX=)</EcoLibPath>
+  </PropertyGroup>
+</Project>

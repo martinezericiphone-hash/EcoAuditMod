@@ -1,0 +1,45 @@
+# Build output
+bin/
+obj/
+build/
+out/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs / data
+*.log
+*.csv
+audit.db
+Archive/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# PyInstaller (sortie de build exe — publie via GitHub Releases, pas dans le repo)
+dist/
+*.spec
+
+# Chemin local vers les DLLs du serveur Eco — l'exemple reste commite
+EcoLibPath.props
+
+# Secrets / config locale
+.env
+config.json
+tokens.json
+*.pem
+*.key
+
+# Claude Code local settings
+.claude/
