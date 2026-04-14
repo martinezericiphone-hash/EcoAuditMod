@@ -242,11 +242,11 @@ Alternative : variable d'environnement `ECO_SERVER_PATH`.
 dotnet build -c Release
 ```
 
-Sortie : `bin/Release/net8.0/EcoAuditMod.dll`
+Sortie : `bin/Release/net10.0/EcoAuditMod.dll`
 
 ## Dependances
 
-- **.NET 8**
+- **.NET 10** (requis par Eco 0.13+)
 - **Eco Server SDK** 0.13+
 - **LiteDB** (fournie avec Eco)
 - **Newtonsoft.Json** (fournie avec Eco)
